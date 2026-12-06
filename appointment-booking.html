@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f9ff" />
+    <meta name="description" content="Choose a doctor and book an appointment with MediToken." />
+    <title>Book an Appointment — MediToken</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="appointment-booking.css" />
+    <script src="appointment-booking.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="MediToken home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Medi<span class="brand-accent">Token</span></span></a>
+      <div class="topbar-actions"><a href="patient-dashboard.html" class="back-link" data-i18n="dashboard">Patient dashboard</a><span class="language-label" data-i18n="language">Language</span><div class="language-switch" role="group" aria-label="Choose language"><button class="language-option is-active" type="button" data-language="en" aria-pressed="true">English</button><button class="language-option" type="button" data-language="ta" aria-pressed="false">தமிழ்</button></div></div>
+    </header>
+    <main class="booking-page">
+      <div class="page-intro"><p class="eyebrow" data-i18n="kicker">YOUR NEXT STEP</p><h1 data-i18n="title">Book an appointment</h1><p data-i18n="subtitle">Choose a doctor, select a time that works for you, and you’re all set.</p></div>
+      <div class="booking-layout">
+        <section class="booking-card" aria-labelledby="doctor-heading">
+          <div class="card-heading"><span class="step-number">1</span><div><p class="step-label" data-i18n="stepDoctor">YOUR DOCTOR</p><h2 id="doctor-heading" data-i18n="chooseDoctor">Choose a doctor</h2></div></div>
+          <label for="doctor-select" data-i18n="selectDoctor">Select doctor</label>
+          <select id="doctor-select" class="large-select">
+            <option value="meera">Dr. Meera Krishnan — General Medicine</option>
+            <option value="arjun">Dr. Arjun Raman — Cardiology</option>
+            <option value="shalini">Dr. Shalini Prakash — Pediatrics</option>
+          </select>
+          <label for="patient-name" data-i18n="patientName">Patient name</label>
+          <input id="patient-name" class="large-select" type="text" value="Anitha Kumar" autocomplete="name" required />
+          <div class="doctor-summary"><div class="doctor-avatar" id="doctor-initials">MK</div><div class="doctor-copy"><h3 id="doctor-name">Dr. Meera Krishnan</h3><p id="doctor-specialty">General Medicine</p></div><span class="arrival-status arrived" id="arrival-status"><i></i><span id="arrival-label">Available</span></span></div>
+          <div class="doctor-facts"><div><span data-i18n="weeklyAvailability">Weekly availability</span><strong id="doctor-availability">Mon – Fri · 9:00 AM – 1:00 PM</strong></div><div><span data-i18n="arrivalTime">Scheduled hospital arrival</span><strong id="doctor-arrival">9:30 AM</strong></div><div><span data-i18n="slotDuration">Fixed slot duration</span><strong><span id="doctor-duration">15</span> <span data-i18n="minutes">minutes</span></strong></div></div>
+        </section>
+
+        <section class="booking-card time-card" aria-labelledby="date-heading">
+          <div class="card-heading"><span class="step-number">2</span><div><p class="step-label" data-i18n="stepDate">DATE &amp; TIME</p><h2 id="date-heading" data-i18n="chooseDate">Choose date and time</h2></div></div>
+          <label for="appointment-date" data-i18n="appointmentDate">Appointment date</label>
+          <input class="date-input" type="date" id="appointment-date" />
+          <div class="availability-note" id="availability-note" role="status" aria-live="polite"></div>
+          <div class="slots-heading"><h3 data-i18n="availableSlots">Available time slots</h3><span id="slot-hint" data-i18n="chooseSlot">Select one time</span></div>
+          <div class="slot-grid" id="slot-grid" role="group" aria-label="Available time slots"></div>
+          <div class="slot-legend"><span><i class="legend-open"></i><span data-i18n="openSlot">Available</span></span><span><i class="legend-booked"></i><span data-i18n="bookedSlot">Booked</span></span></div>
+        </section>
+      </div>
+      <aside class="not-arrived-note" id="not-arrived-note" hidden><span class="notice-icon" aria-hidden="true">i</span><div><strong data-i18n="doctorNotArrived">Doctor Not Arrived</strong><p data-i18n="notArrivedDetail">You can still book an appointment. The doctor’s arrival status does not affect slot booking.</p></div></aside>
+      <div class="booking-footer"><p class="booking-help" data-i18n="sampleNote">Sample booking only. No payment or account sign-in is required.</p><button class="button button-primary confirm-button" type="button" id="confirm-booking" disabled data-i18n="confirm">Confirm appointment</button></div>
+      <section class="confirmation-card" id="confirmation" aria-live="polite" hidden><div class="success-mark" aria-hidden="true">✓</div><div><p class="success-kicker" data-i18n="confirmed">APPOINTMENT CONFIRMED</p><h2 data-i18n="successTitle">Your appointment is booked</h2><p id="confirmation-details"></p><div class="generated-token"><span data-i18n="yourToken">Your token number</span><strong id="generated-token">—</strong></div></div></section>
+    </main>
+    <footer class="footer"><span>© 2026 MediToken</span><span data-i18n="footer">A little more care in every visit.</span></footer>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+# Local secrets and environment-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs, temporary files, and editor backups
+*.log
+*.tmp
+*.temp
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Explicitly excluded sample artifact
+example-MediToken.pdf

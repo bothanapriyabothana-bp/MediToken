@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f9ff" />
+    <meta name="description" content="Track your MediToken hospital queue and estimated waiting time." />
+    <title>Live Token Tracking — MediToken</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="token-tracking.css" />
+    <script src="token-tracking.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="MediToken home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Medi<span class="brand-accent">Token</span></span></a>
+      <div class="topbar-actions"><span class="sample-badge"><i></i><span data-i18n="sample">Sample queue</span></span><div class="language-switch" role="group" aria-label="Choose language"><button class="language-option is-active" type="button" data-language="en" aria-pressed="true">English</button><button class="language-option" type="button" data-language="ta" aria-pressed="false">தமிழ்</button></div></div>
+    </header>
+    <main class="tracking-page">
+      <section class="page-heading"><p class="eyebrow" data-i18n="kicker">YOUR VISIT, AT A GLANCE</p><h1 data-i18n="title">Live Token Tracking</h1><p data-i18n="subtitle">Follow the queue and know when your turn is getting closer.</p></section>
+      <section class="tracking-card" aria-labelledby="patient-token-heading">
+        <div class="patient-token-panel"><div class="patient-token-copy"><span class="small-label" data-i18n="yourToken">YOUR TOKEN NUMBER</span><h2 id="patient-token-heading">A-024</h2><p><span data-i18n="doctorLabel">Doctor</span> <strong id="tracking-doctor" data-i18n="doctor">Dr. Meera Krishnan · General Medicine</strong></p><p><span id="tracking-appointment-label">Appointment</span> <strong id="tracking-appointment">Sample appointment</strong></p></div><span class="queue-status waiting" id="queue-status"><i></i><span id="queue-status-label" data-i18n="waiting">Waiting</span></span></div>
+        <div class="queue-progress" aria-label="Queue progress"><div class="progress-label"><span data-i18n="progress">Your place in the queue</span><strong id="progress-text" data-i18n="comingUp">Your turn is getting closer</strong></div><div class="progress-track"><span id="progress-fill"></span></div><div class="progress-ends"><span data-i18n="queueStarted">Queue started</span><span data-i18n="yourTurn">Your turn</span></div></div>
+        <div class="queue-stats"><article class="queue-stat"><span class="stat-icon">◷</span><span class="stat-label" data-i18n="currentlyConsulting">Currently consulting</span><strong id="current-token">A-021</strong><small data-i18n="nowWithDoctor">Now with the doctor</small></article><article class="queue-stat"><span class="stat-icon people-icon">♙</span><span class="stat-label" data-i18n="aheadLabel">Patients ahead of you</span><strong><span id="ahead-count">3</span> <small data-i18n="patients">patients</small></strong><small data-i18n="includingConsulting">Including the patient being seen</small></article><article class="queue-stat"><span class="stat-icon wait-icon">⌛</span><span class="stat-label" data-i18n="estimatedWait">Estimated waiting time</span><strong><span id="wait-time">25</span> <small data-i18n="minutes">min</small></strong><small data-i18n="estimateOnly">An estimate; actual time may vary</small></article></div>
+        <div class="doctor-arrival"><span class="arrival-icon" aria-hidden="true">✓</span><div><span class="small-label" data-i18n="doctorArrival">DOCTOR ARRIVAL STATUS</span><strong id="arrival-status" data-i18n="arrived">Arrived · Available</strong><small id="arrival-note" data-i18n="arrivalNote">Dr. Meera Krishnan is at the hospital.</small></div><span class="arrival-dot" id="arrival-indicator" aria-hidden="true"></span></div>
+        <div class="tracking-actions"><button class="button button-primary" type="button" id="refresh-queue"><span aria-hidden="true">↻</span> <span data-i18n="refresh">Refresh Queue</span></button><a class="button button-secondary" href="patient-dashboard.html" data-i18n="dashboard">Back to Patient Dashboard</a></div>
+        <p class="updated-time" id="updated-time" aria-live="polite"><span data-i18n="lastUpdated">Last updated</span> <time id="refresh-time">just now</time></p>
+      </section>
+      <p class="sample-note" data-i18n="sampleNote">Sample queue data is shown for demonstration. Live hospital updates are not connected.</p>
+    </main>
+    <footer class="footer"><span>© 2026 MediToken</span><span data-i18n="footer">A little more care in every visit.</span></footer>
+  </body>
+</html>

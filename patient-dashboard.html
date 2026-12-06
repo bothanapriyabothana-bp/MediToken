@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f9ff" />
+    <meta name="description" content="Your MediToken patient dashboard: appointments, doctors, and token updates." />
+    <title>Patient Dashboard — MediToken</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="patient-dashboard.css" />
+    <script src="patient-dashboard.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="MediToken home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Medi<span class="brand-accent">Token</span></span></a>
+      <div class="topbar-actions">
+        <a class="home-link" href="index.html" data-i18n="home">Home</a>
+        <span class="language-label" data-i18n="language">Language</span>
+        <div class="language-switch" role="group" aria-label="Choose language">
+          <button class="language-option is-active" type="button" data-language="en" aria-pressed="true">English</button>
+          <button class="language-option" type="button" data-language="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="welcome-banner" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow" data-i18n="greeting">GOOD MORNING</p>
+          <h1 id="welcome-title"><span data-i18n="welcome">Welcome back,</span> <span class="patient-name" data-i18n="name">Anitha</span></h1>
+          <p class="welcome-sub" data-i18n="welcomeSub">Your care, all in one place. Here’s your visit overview.</p>
+        </div>
+        <a class="button button-primary" href="appointment-booking.html" data-i18n="book">Book appointment <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="token-section panel" aria-labelledby="token-heading">
+        <div class="section-heading">
+          <div><p class="section-kicker" data-i18n="today">TODAY’S VISIT</p><h2 id="token-heading" data-i18n="myToken">My Token</h2></div>
+          <a class="live-badge" href="token-tracking.html"><span class="live-dot"></span><span data-i18n="live">Live queue</span></a>
+        </div>
+        <div class="token-grid">
+          <div class="token-number"><span data-i18n="yourToken">Your token</span><strong> A-024</strong><span class="token-doctor" data-i18n="tokenDoctor">Dr. Meera Krishnan · General Medicine</span></div>
+          <div class="token-stat"><span class="stat-icon">↗</span><span data-i18n="ahead">Tokens ahead</span><strong>6</strong><small data-i18n="people">people</small></div>
+          <div class="token-stat"><span class="stat-icon clock-icon">◷</span><span data-i18n="wait">Estimated wait</span><strong><span data-i18n="minutes">25 min</span></strong><small data-i18n="updated">Updated just now</small></div>
+          <div class="token-progress" aria-label="Your turn is coming up"><span class="progress-label"><span data-i18n="queueProgress">Queue progress</span><strong data-i18n="almost">You’re getting closer</strong></span><div class="progress-track"><span></span></div><small data-i18n="arriveNote">Please arrive 10 minutes before your turn.</small></div>
+        </div>
+      </section>
+
+      <section class="appointments-section panel" id="appointments" aria-labelledby="appointments-heading">
+        <div class="section-heading"><div><p class="section-kicker" data-i18n="yourCare">YOUR CARE</p><h2 id="appointments-heading" data-i18n="appointments">My Appointments</h2></div><a href="#doctors" class="text-link" data-i18n="findDoctor">Find a doctor <span aria-hidden="true">→</span></a></div>
+        <article class="appointment-card">
+          <div class="appointment-date"><strong>06</strong><span data-i18n="dec">DEC</span></div>
+          <div class="appointment-info"><span class="appointment-status"><i></i><span data-i18n="upcoming">UPCOMING</span></span><h3 data-i18n="appointmentDoctor">Dr. Meera Krishnan</h3><p data-i18n="appointmentDetails">General Medicine · Today, 10:30 AM</p></div>
+          <div class="appointment-token"><span data-i18n="tokenLabel">TOKEN</span><strong>A-024</strong></div>
+        </article>
+        <p class="section-footnote" data-i18n="sampleAppointments">Showing your upcoming sample appointment.</p>
+      </section>
+
+      <section class="doctors-section" id="doctors" aria-labelledby="doctors-heading">
+        <div class="section-heading doctor-heading"><div><p class="section-kicker" data-i18n="careTeam">YOUR CARE TEAM</p><h2 id="doctors-heading" data-i18n="doctors">Doctors</h2></div><p data-i18n="doctorHelp">Choose a doctor to view available times.</p></div>
+        <div class="doctor-grid">
+          <article class="doctor-card panel">
+            <div class="doctor-top"><div class="doctor-avatar avatar-blue" aria-hidden="true">MK</div><span class="arrival-pill arrived"><i></i><span data-i18n="arrived">Arrived</span></span></div>
+            <h3 data-i18n="doctor1">Dr. Meera Krishnan</h3><p class="specialty" data-i18n="spec1">General Medicine</p>
+            <dl class="doctor-details"><div><dt data-i18n="schedule">Scheduled arrival</dt><dd>9:30 AM</dd></div><div><dt data-i18n="availability">Weekly availability</dt><dd data-i18n="days1">Mon – Fri · 9:00 AM – 1:00 PM</dd></div><div><dt data-i18n="actual">Actual arrival</dt><dd class="arrival-text" data-i18n="arrivedAt">Arrived at 9:18 AM</dd></div></dl>
+            <button class="button button-outline slot-button" type="button" data-doctor="meera" data-i18n="viewSlots">View available slots</button>
+          </article>
+          <article class="doctor-card panel">
+            <div class="doctor-top"><div class="doctor-avatar avatar-teal" aria-hidden="true">AR</div><span class="arrival-pill on-way"><i></i><span data-i18n="onTheWay">On the way</span></span></div>
+            <h3 data-i18n="doctor2">Dr. Arjun Raman</h3><p class="specialty" data-i18n="spec2">Cardiology</p>
+            <dl class="doctor-details"><div><dt data-i18n="schedule">Scheduled arrival</dt><dd>10:00 AM</dd></div><div><dt data-i18n="availability">Weekly availability</dt><dd data-i18n="days2">Mon, Wed, Fri · 10:00 AM – 2:00 PM</dd></div><div><dt data-i18n="actual">Actual arrival</dt><dd class="arrival-text" data-i18n="eta">Expected around 10:10 AM</dd></div></dl>
+            <button class="button button-outline slot-button" type="button" data-doctor="arjun" data-i18n="viewSlots">View available slots</button>
+          </article>
+          <article class="doctor-card panel">
+            <div class="doctor-top"><div class="doctor-avatar avatar-lilac" aria-hidden="true">SP</div><span class="arrival-pill not-arrived"><i></i><span data-i18n="notArrived">Not arrived</span></span></div>
+            <h3 data-i18n="doctor3">Dr. Shalini Prakash</h3><p class="specialty" data-i18n="spec3">Pediatrics</p>
+            <dl class="doctor-details"><div><dt data-i18n="schedule">Scheduled arrival</dt><dd>11:00 AM</dd></div><div><dt data-i18n="availability">Weekly availability</dt><dd data-i18n="days3">Tue – Sat · 11:00 AM – 3:00 PM</dd></div><div><dt data-i18n="actual">Actual arrival</dt><dd class="arrival-text" data-i18n="notYet">Not yet arrived</dd></div></dl>
+            <button class="button button-outline slot-button" type="button" data-doctor="shalini" data-i18n="viewSlots">View available slots</button>
+          </article>
+        </div>
+        <p class="slot-message" role="status" aria-live="polite" data-i18n="slotMessage">Select “View available slots” to see sample appointment times.</p>
+      </section>
+
+      <section class="profile-section panel" aria-labelledby="profile-heading">
+        <div class="section-heading"><div><p class="section-kicker" data-i18n="yourInfo">YOUR INFORMATION</p><h2 id="profile-heading" data-i18n="profile">My Profile</h2></div><button class="edit-button" type="button" data-i18n="edit">Edit profile</button></div>
+        <div class="profile-grid"><div class="profile-person"><div class="profile-avatar">A</div><div><strong data-i18n="profileName">Anitha Kumar</strong><span data-i18n="patientId">Patient ID · MT-10284</span></div></div><div class="profile-detail"><span data-i18n="mobile">Mobile number</span><strong>+91 98765 43210</strong></div><div class="profile-detail"><span data-i18n="email">Email address</span><strong>anitha.kumar@example.com</strong></div><div class="profile-detail"><span data-i18n="dob">Date of birth</span><strong>14 August 1982</strong></div></div>
+        <p class="profile-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer class="footer"><span>© 2026 MediToken</span><span data-i18n="footer">A little more care in every visit.</span></footer>
+  </body>
+</html>

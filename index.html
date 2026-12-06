@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f9ff" />
+    <meta name="description" content="MediToken makes hospital visits simpler with easy appointment booking and token tracking." />
+    <title>MediToken — Care, without the wait</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="MediToken home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>Medi<span class="brand-accent">Token</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="language-label" data-i18n="languageLabel">Language</span>
+        <div class="language-switch" role="group" aria-label="Choose language">
+          <button class="language-option is-active" type="button" data-language="en" aria-pressed="true">English</button>
+          <button class="language-option" type="button" data-language="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span><span data-i18n="eyebrow">A simpler hospital visit starts here</span></div>
+          <h1 id="hero-title" data-i18n="title">Care, without<br /><span>the wait.</span></h1>
+          <p class="tagline" data-i18n="tagline">Your health matters. Your time does too.</p>
+          <p class="hero-description" data-i18n="description">Book your visit, keep an eye on your token, and spend less time wondering what comes next.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="appointment-booking.html" data-i18n="bookButton">Book an appointment <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="token-tracking.html" data-i18n="trackButton"><span class="button-icon" aria-hidden="true">◷</span> Track my token</a>
+          </div>
+          <div class="trust-note"><span class="trust-icon" aria-hidden="true">✓</span><span data-i18n="trust">Simple to use. Here when you need us.</span></div>
+        </div>
+
+        <div class="hero-art" aria-label="Illustration of a welcoming clinic">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="sun-circle"></div>
+          <div class="clinic-card">
+            <div class="clinic-window"><div class="window-cross">+</div><div class="window-line"></div></div>
+            <div class="clinic-roof"></div>
+            <div class="clinic-building">
+              <div class="building-sign"><span class="sign-cross">+</span><span data-i18n="clinic">YOUR CLINIC</span></div>
+              <div class="building-windows"><i></i><i></i><i></i><i></i></div>
+              <div class="building-door"></div>
+            </div>
+          </div>
+          <div class="floating-card appointment-card"><span class="mini-icon">✓</span><span><strong data-i18n="visitReady">Visit made easier</strong><small data-i18n="visitReadySub">One step at a time</small></span></div>
+          <div class="floating-card heart-card" aria-hidden="true">♡</div>
+          <div class="art-ground"></div>
+        </div>
+      </section>
+
+      <section class="welcome-panel" id="get-started" aria-labelledby="welcome-title">
+        <div class="welcome-heading">
+          <span class="section-kicker" data-i18n="welcomeKicker">WELCOME TO MEDITOKEN</span>
+          <h2 id="welcome-title" data-i18n="welcomeTitle">How can we help you today?</h2>
+          <p data-i18n="welcomeSub">Choose an option to get started.</p>
+        </div>
+        <div class="choice-grid">
+          <a class="choice-card" href="patient-login.html">
+            <span class="choice-icon patient-icon" aria-hidden="true">♧</span>
+            <span class="choice-copy"><strong data-i18n="patientTitle">Patient Login</strong><small data-i18n="patientSub">Book a visit or check your place in line</small></span>
+            <span class="choice-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="choice-card" href="receptionist-login.html">
+            <span class="choice-icon staff-icon" aria-hidden="true">▣</span>
+            <span class="choice-copy"><strong data-i18n="staffTitle">Receptionist Login</strong><small data-i18n="staffSub">Sign in to manage today’s queue</small></span>
+            <span class="choice-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="sample-note" role="status" aria-live="polite" data-i18n="sampleNote">This is a sample home page. Sign-in and booking will be available soon.</p>
+      </section>
+    </main>
+
+    <footer class="footer"><span>© 2026 MediToken</span><span data-i18n="footerText">A little more care in every visit.</span></footer>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f9ff" />
+    <meta name="description" content="MediToken appointment booking confirmation and receipt." />
+    <title>Booking Confirmation — MediToken</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="booking-receipt.css" />
+    <script src="booking-receipt.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="MediToken home"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span><span>Medi<span class="brand-accent">Token</span></span></a>
+      <div class="topbar-actions"><span class="secure-note"><span aria-hidden="true">✓</span> <span data-i18n="sample">Sample receipt</span></span><div class="language-switch" role="group" aria-label="Choose language"><button class="language-option is-active" type="button" data-language="en" aria-pressed="true">English</button><button class="language-option" type="button" data-language="ta" aria-pressed="false">தமிழ்</button></div></div>
+    </header>
+    <main class="receipt-page">
+      <div class="page-heading"><span class="success-icon" aria-hidden="true">✓</span><p class="eyebrow" data-i18n="eyebrow">BOOKING COMPLETE</p><h1 data-i18n="title">Your appointment is confirmed</h1><p data-i18n="intro">Keep this receipt for your visit. We look forward to seeing you.</p></div>
+      <article class="receipt-card" aria-labelledby="receipt-title">
+        <div class="receipt-top"><div><p class="receipt-kicker" data-i18n="receipt">APPOINTMENT RECEIPT</p><h2 id="receipt-title">MediToken</h2></div><div class="receipt-brand-mark" aria-hidden="true">+</div></div>
+        <div class="booking-status"><span class="status-check" aria-hidden="true">✓</span><span><strong data-i18n="status">Booking status</strong><small data-i18n="confirmed">Confirmed</small></span></div>
+        <div class="receipt-details">
+          <div class="detail-row"><span data-i18n="patient">Patient name</span><strong id="receipt-patient-name">Anitha Kumar</strong></div>
+          <div class="detail-row"><span data-i18n="doctor">Doctor</span><strong id="receipt-doctor-name">Dr. Meera Krishnan</strong></div>
+          <div class="detail-row"><span data-i18n="specialty">Specialization</span><strong id="receipt-specialization">General Medicine</strong></div>
+          <div class="detail-row"><span data-i18n="date">Appointment date</span><strong id="receipt-appointment-date">Monday, 7 December 2026</strong></div>
+          <div class="detail-row"><span data-i18n="time">Appointment time</span><strong id="receipt-appointment-time">9:00 AM</strong></div>
+        </div>
+        <div class="token-block"><span data-i18n="tokenLabel">YOUR TOKEN NUMBER</span><strong id="receipt-token">A-128</strong><small data-i18n="arrive">Please arrive 10 minutes before your appointment.</small></div>
+        <div class="receipt-foot"><span data-i18n="reference">Booking reference</span><strong id="receipt-reference">MT-20261207-A128</strong></div>
+        <p class="sample-disclaimer" data-i18n="disclaimer">This is a sample receipt. Appointment details are for demonstration only.</p>
+      </article>
+      <div class="page-actions"><button class="button button-primary" id="print-receipt" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="print">Download / Print Receipt</span></button><a class="button button-secondary" href="patient-dashboard.html" data-i18n="dashboard">Go to Patient Dashboard</a></div>
+    </main>
+    <footer class="footer"><span>© 2026 MediToken</span><span data-i18n="footer">A little more care in every visit.</span></footer>
+  </body>
+</html>
